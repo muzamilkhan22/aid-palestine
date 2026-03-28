@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aid Palestine — Donate &amp; Make a Difference</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;600;700;800&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0b09;
+  --surface:#141310;
+  --surface2:#1c1a16;
+  --border:rgba(255,255,255,0.07);
+  --white:#f2ede4;
+  --muted:#7a7265;
+  --gold:#c9a84c;
+  --gold2:#e8c96a;
+  --green:#3d6b47;
+  --green2:#5a9467;
+  --red:#b83232;
+  --olive:#4a5c3a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Crimson Pro',serif;font-weight:300;overflow-x:hidden;font-size:16px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4vw;background:rgba(12,11,9,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;letter-spacing:.02em;cursor:pointer}
+.nav-brand span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links button{background:none;border:none;color:var(--muted);font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:color .2s}
+.nav-links button:hover,.nav-links button.active{color:var(--white)}
+.nav-cta{background:var(--gold);color:#000;border:none;padding:.55rem 1.3rem;font-family:'Syne',sans-serif;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .2s}
+.nav-cta:hover{background:var(--gold2)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;padding-top:70px}
+.page.active{display:block}
+
+/* ======= HOME PAGE ======= */
+.hero{min-height:calc(100vh - 70px);display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative;overflow:hidden}
+.hero-left{padding:6vw 5vw 5vw;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero-right{position:relative;overflow:hidden}
+.hero-right-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--olive) 0%,#1a2a12 60%,#0a0f07 100%);opacity:.8}
+.hero-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(201,168,76,.04) 30px,rgba(201,168,76,.04) 31px);pointer-events:none}
+.hero-watermark{position:absolute;bottom:-2rem;right:-2rem;font-family:'Cormorant Garamond',serif;font-size:18rem;font-weight:700;color:rgba(201,168,76,.04);line-height:1;user-select:none;pointer-events:none}
+.kicker{font-family:'Syne',sans-serif;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s .1s forwards}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,6rem);font-weight:700;line-height:.95;letter-spacing:-.01em;margin-bottom:1.5rem;opacity:0;animation:fadeUp .9s .3s forwards}
+.hero-h1 em{font-style:italic;color:var(--gold);display:block}
+.hero-body{font-style:italic;font-size:1.1rem;line-height:1.8;color:#a09285;margin-bottom:2.5rem;max-width:420px;opacity:0;animation:fadeUp .9s .5s forwards}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .7s forwards}
+.btn{padding:.85rem 2rem;font-family:'Syne',sans-serif;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-gold{background:var(--gold);color:#000}
+.btn-gold:hover{background:var(--gold2)}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{border-color:var(--white)}
+.btn-green{background:var(--green);color:var(--white)}
+.btn-green:hover{background:var(--green2)}
+.btn-red{background:var(--red);color:var(--white)}
+.btn-sm{padding:.6rem 1.2rem;font-size:.68rem}
+
+/* Stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--olive);gap:1px}
+.stat{padding:2rem 2.5rem;background:var(--olive);position:relative}
+.stat::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:rgba(255,255,255,.12)}
+.stat:last-child::after{display:none}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--gold2);line-height:1}
+.stat-l{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,237,228,.6);margin-top:.3rem}
+
+/* Orgs */
+.section{padding:6rem 4vw}
+.sec-hd{display:flex;align-items:baseline;gap:1.5rem;border-bottom:1px solid var(--border);padding-bottom:1.5rem;margin-bottom:3.5rem}
+.sec-num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--gold)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:700}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:2px;background:var(--border)}
+.org{background:var(--surface);padding:2.2rem;position:relative;overflow:hidden;transition:background .3s;cursor:default}
+.org:hover{background:var(--surface2)}
+.org::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height .4s}
+.org:hover::before{height:100%}
+.org-tag{font-family:'Syne',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.25);padding:.2rem .55rem;display:inline-block;margin-bottom:1.1rem}
+.org-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;margin-bottom:.6rem;line-height:1.2}
+.org-desc{font-size:.88rem;line-height:1.7;color:var(--muted);margin-bottom:1.5rem}
+.org-link{font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:gap .25s}
+.org-link:hover{gap:.75rem}
+.org-link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+
+/* ======= DONATE PAGE ======= */
+.donate-layout{display:grid;grid-template-columns:1fr 1.2fr;min-height:calc(100vh - 70px)}
+.donate-left{padding:5vw 4vw;background:var(--surface);border-right:1px solid var(--border)}
+.donate-right{padding:5vw 4vw}
+.donate-left h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;margin-bottom:.75rem}
+.donate-left p{font-style:italic;color:var(--muted);line-height:1.8;margin-bottom:2.5rem}
+.impact-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+.impact-item{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;border:1px solid var(--border)}
+.impact-icon{font-size:1.5rem;flex-shrink:0}
+.impact-body strong{display:block;font-family:'Syne',sans-serif;font-size:.78rem;letter-spacing:.05em;margin-bottom:.2rem}
+.impact-body span{font-size:.82rem;color:var(--muted)}
+
+/* Form */
+.form-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:.5rem}
+.form-subtitle{font-style:italic;color:var(--muted);margin-bottom:2rem;font-size:.95rem}
+.form-group{margin-bottom:1.4rem}
+.form-group label{display:block;font-family:'Syne',sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.55rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--white);padding:.85rem 1rem;font-family:'Crimson Pro',serif;font-size:1rem;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group select option{background:var(--surface);color:var(--white)}
+.amount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:.6rem}
+.amount-btn{background:var(--surface2);border:1px solid var(--border);color:var(--white);padding:.75rem;font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s}
+.amount-btn:hover{border-color:var(--gold);color:var(--gold)}
+.amount-btn.selected{background:var(--gold);border-color:var(--gold);color:#000}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-check{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:1.5rem}
+.form-check input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);flex-shrink:0;margin-top:2px}
+.form-check label{font-size:.88rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.submit-btn{width:100%;background:var(--gold);color:#000;border:none;padding:1.1rem;font-family:'Syne',sans-serif;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;cursor:pointer;transition:background .25s}
+.submit-btn:hover{background:var(--gold2)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+.success-box{background:var(--surface2);border:1px solid var(--green);padding:2rem;text-align:center;display:none}
+.success-box.show{display:block}
+.success-icon{font-size:3rem;margin-bottom:1rem}
+.success-box h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:.5rem}
+.success-box p{color:var(--muted);font-style:italic}
+
+/* ======= HISTORY PAGE ======= */
+.history-page{padding:4vw}
+.history-page h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;margin-bottom:.5rem}
+.history-page .sub{font-style:italic;color:var(--muted);margin-bottom:2.5rem}
+.history-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem}
+.sum-card{background:var(--surface);border:1px solid var(--border);padding:1.8rem;text-align:center}
+.sum-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold)}
+.sum-l{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.history-table{width:100%;border-collapse:collapse}
+.history-table th{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--border);background:var(--surface)}
+.history-table td{padding:1rem;border-bottom:1px solid var(--border);font-size:.92rem;vertical-align:middle}
+.history-table tr:hover td{background:var(--surface)}
+.badge{display:inline-block;padding:.2rem .6rem;font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.badge-green{background:rgba(61,107,71,.25);color:var(--green2);border:1px solid rgba(61,107,71,.4)}
+.badge-gold{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
+.empty-state{text-align:center;padding:4rem;color:var(--muted)}
+.empty-state svg{width:48px;height:48px;stroke:var(--muted);fill:none;margin:0 auto 1rem;display:block}
+.empty-state p{font-style:italic}
+
+/* ======= ADMIN PAGE ======= */
+.admin-page{padding:4vw}
+.admin-page h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;margin-bottom:.5rem}
+.admin-page .sub{font-style:italic;color:var(--muted);margin-bottom:2.5rem}
+.admin-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;gap:1rem;flex-wrap:wrap}
+.admin-bar input{background:var(--surface);border:1px solid var(--border);color:var(--white);padding:.6rem 1rem;font-family:'Crimson Pro',serif;font-size:.95rem;min-width:250px;outline:none}
+.admin-bar input:focus{border-color:var(--gold)}
+.admin-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:2.5rem}
+.kpi{background:var(--surface);padding:1.5rem 2rem}
+.kpi-n{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold);line-height:1}
+.kpi-l{font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.admin-table-wrap{overflow-x:auto}
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{font-family:'Syne',sans-serif;font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);padding:.75rem 1rem;text-align:left;border-bottom:1px solid var(--border);background:var(--surface);white-space:nowrap}
+.admin-table td{padding:.9rem 1rem;border-bottom:1px solid var(--border);font-size:.88rem;vertical-align:middle}
+.admin-table tr:hover td{background:var(--surface)}
+.del-btn{background:none;border:1px solid rgba(184,50,50,.3);color:#c85555;padding:.3rem .7rem;font-family:'Syne',sans-serif;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.del-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.admin-login{max-width:380px;margin:6rem auto;text-align:center}
+.admin-login h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:.5rem}
+.admin-login p{color:var(--muted);font-style:italic;margin-bottom:2rem}
+.admin-login input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--white);padding:.9rem 1rem;font-family:'Crimson Pro',serif;font-size:1rem;outline:none;margin-bottom:1rem;display:block}
+.admin-login input:focus{border-color:var(--gold)}
+.login-hint{font-size:.75rem;color:var(--muted);margin-top:.75rem}
+
+/* Chart */
+.chart-section{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.chart-box{background:var(--surface);border:1px solid var(--border);padding:1.8rem}
+.chart-box h4{font-family:'Syne',sans-serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.bar-chart{display:flex;flex-direction:column;gap:.7rem}
+.bar-row{display:flex;align-items:center;gap:.75rem;font-size:.8rem}
+.bar-label{width:120px;color:var(--muted);text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;background:var(--surface2);height:22px;position:relative}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width .6s ease}
+.bar-val{width:50px;color:var(--gold);font-family:'Syne',sans-serif;font-size:.7rem}
+
+/* Misc */
+.quote-band{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 4vw;text-align:center}
+.quote-band blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.3rem,3vw,2.2rem);max-width:700px;margin:0 auto .75rem;line-height:1.5}
+.quote-band cite{font-family:'Syne',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+footer{background:#050503;border-top:1px solid var(--border);padding:2rem 4vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.2rem}
+.footer-brand span{color:var(--gold)}
+footer p{font-size:.75rem;color:var(--muted);max-width:400px;line-height:1.6}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .donate-layout{grid-template-columns:1fr}
+  .history-summary,.admin-kpis{grid-template-columns:1fr 1fr}
+  .chart-section{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">Aid<span>Palestine</span></div>
+  <div class="nav-links">
+    <button onclick="showPage('home')" id="nav-home" class="active">Home</button>
+    <button onclick="showPage('donate')" id="nav-donate">Donate</button>
+    <button onclick="showPage('history')" id="nav-history">My Donations</button>
+    <button onclick="showPage('admin')" id="nav-admin">Admin</button>
+    <button class="nav-cta" onclick="showPage('donate')">Donate Now →</button>
+  </div>
+</nav>
+
+<!-- ======= HOME ======= -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-left">
+      <p class="kicker">Humanitarian Aid · Palestine</p>
+      <h1 class="hero-h1">Stand<br><span class="outline" style="-webkit-text-stroke:1.5px var(--white);color:transparent">With</span><br><em>Palestine.</em></h1>
+      <p class="hero-body">Every dollar you give delivers food, medicine, and dignity to millions of civilians facing one of the world's most severe humanitarian crises.</p>
+      <div class="hero-btns">
+        <button class="btn btn-gold" onclick="showPage('donate')">Donate Now</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('orgs-section').scrollIntoView({behavior:'smooth'})">See Organizations</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-bg"></div>
+      <div class="hero-pattern"></div>
+      <div class="hero-watermark">فلسطين</div>
+    </div>
+  </section>
+
+  <div class="stats" id="stats-strip">
+    <div class="stat reveal"><div class="stat-n" id="total-raised">$0</div><div class="stat-l">Raised on This Platform</div></div>
+    <div class="stat reveal"><div class="stat-n" id="total-donors">0</div><div class="stat-l">Donors</div></div>
+    <div class="stat reveal"><div class="stat-n">2.3M+</div><div class="stat-l">People in Need</div></div>
+    <div class="stat reveal"><div class="stat-n">85%</div><div class="stat-l">Displaced from Homes</div></div>
+  </div>
+
+  <section class="section" id="orgs-section">
+    <div class="sec-hd reveal"><span class="sec-num">01</span><h2 class="sec-title">Trusted Organizations</h2></div>
+    <div class="orgs">
+      <div class="org reveal">
+        <span class="org-tag">Medical Aid</span>
+        <h3 class="org-name">Medical Aid for Palestinians</h3>
+        <p class="org-desc">MAP funds hospitals, clinics, and emergency medical response across Gaza and the West Bank, ensuring Palestinians access life-saving healthcare.</p>
+        <a href="https://www.map.org.uk/donate/donate" target="_blank" class="org-link">Donate to MAP <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="org reveal">
+        <span class="org-tag">Food &amp; Relief</span>
+        <h3 class="org-name">UNRWA</h3>
+        <p class="org-desc">The UN Relief and Works Agency provides food, education, health, and emergency relief to millions of registered Palestinian refugees.</p>
+        <a href="https://www.unrwa.org/donate" target="_blank" class="org-link">Donate to UNRWA <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="org reveal">
+        <span class="org-tag">Children</span>
+        <h3 class="org-name">Save the Children</h3>
+        <p class="org-desc">Emergency food, clean water, healthcare, and psychosocial support for children who make up nearly half of Gaza's population.</p>
+        <a href="https://www.savethechildren.net/what-we-do/emergencies/gaza-crisis" target="_blank" class="org-link">Donate <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="org reveal">
+        <span class="org-tag">Emergency</span>
+        <h3 class="org-name">International Red Cross</h3>
+        <p class="org-desc">ICRC protects and assists conflict-affected people, supports hospitals, delivers water, and advocates for humanitarian law compliance.</p>
+        <a href="https://www.icrc.org/en/donate" target="_blank" class="org-link">Donate to ICRC <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="org reveal">
+        <span class="org-tag">Food Security</span>
+        <h3 class="org-name">World Food Programme</h3>
+        <p class="org-desc">WFP is the world's largest humanitarian organization fighting hunger, reaching hundreds of thousands in Gaza with daily food assistance.</p>
+        <a href="https://www.wfp.org/donate" target="_blank" class="org-link">Donate to WFP <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="org reveal">
+        <span class="org-tag">Human Rights</span>
+        <h3 class="org-name">Oxfam</h3>
+        <p class="org-desc">Oxfam delivers clean water, sanitation, and emergency food while advocating for international accountability and humanitarian access.</p>
+        <a href="https://www.oxfam.org/en/donate" target="_blank" class="org-link">Donate to Oxfam <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-band reveal">
+    <blockquote>"Saving one life is as if you have saved all of mankind."</blockquote>
+    <cite>— Quran 5:32</cite>
+  </div>
+
+  <footer>
+    <div class="footer-brand">Aid<span>Palestine</span></div>
+    <p>This platform links to established international humanitarian organizations. We do not process payments directly. Verify all organizations before donating.</p>
+  </footer>
+</div>
+
+<!-- ======= DONATE ======= -->
+<div class="page" id="page-donate">
+  <div class="donate-layout">
+    <div class="donate-left">
+      <h2>Your Gift <em style="color:var(--gold);font-style:italic">Saves Lives</em></h2>
+      <p>Every contribution, no matter the size, reaches people who have lost everything. Here's what your donation can do:</p>
+      <ul class="impact-list">
+        <li class="impact-item"><span class="impact-icon">💊</span><div class="impact-body"><strong>$25</strong><span>Provides basic medicine for a family for one week</span></div></li>
+        <li class="impact-item"><span class="impact-icon">🍞</span><div class="impact-body"><strong>$50</strong><span>Feeds a displaced family for an entire month</span></div></li>
+        <li class="impact-item"><span class="impact-icon">💧</span><div class="impact-body"><strong>$100</strong><span>Clean water access for 10 families for a month</span></div></li>
+        <li class="impact-item"><span class="impact-icon">🏥</span><div class="impact-body"><strong>$250</strong><span>Funds emergency surgery supplies for a field hospital</span></div></li>
+        <li class="impact-item"><span class="impact-icon">🏠</span><div class="impact-body"><strong>$500</strong><span>Temporary shelter materials for a displaced family</span></div></li>
+      </ul>
+    </div>
+    <div class="donate-right">
+      <div id="donate-form-wrap">
+        <h3 class="form-title">Make a Donation</h3>
+        <p class="form-subtitle">All donations are recorded and visible in your donation history.</p>
+
+        <div class="form-group">
+          <label>Select Amount</label>
+          <div class="amount-grid">
+            <button class="amount-btn" onclick="selectAmount(25,this)">$25</button>
+            <button class="amount-btn" onclick="selectAmount(50,this)">$50</button>
+            <button class="amount-btn" onclick="selectAmount(100,this)">$100</button>
+            <button class="amount-btn" onclick="selectAmount(250,this)">$250</button>
+            <button class="amount-btn" onclick="selectAmount(500,this)">$500</button>
+            <button class="amount-btn" onclick="selectAmount('custom',this)">Custom</button>
+          </div>
+          <input type="number" id="amount-input" placeholder="Enter custom amount ($)" min="1" style="display:none" oninput="customAmount(this.value)">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="Ahmed">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Hassan">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com">
+        </div>
+
+        <div class="form-group">
+          <label>Directed To</label>
+          <select id="org-select">
+            <option value="UNRWA">UNRWA</option>
+            <option value="Medical Aid for Palestinians">Medical Aid for Palestinians (MAP)</option>
+            <option value="Save the Children">Save the Children</option>
+            <option value="International Red Cross">International Red Cross (ICRC)</option>
+            <option value="World Food Programme">World Food Programme (WFP)</option>
+            <option value="Oxfam">Oxfam</option>
+            <option value="General - Gaza Relief">General – Gaza Relief</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Donation Type</label>
+          <select id="freq-select">
+            <option value="One-Time">One-Time</option>
+            <option value="Monthly">Monthly Recurring</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea id="message" rows="3" placeholder="A message of solidarity..."></textarea>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="anon-check">
+          <label for="anon-check">Make this donation anonymous (your name won't appear publicly)</label>
+        </div>
+
+        <button class="submit-btn" id="submit-btn" onclick="submitDonation()">Complete Donation →</button>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:1rem;font-style:italic">* This is a demonstration platform. No real payment is processed. Use the links on the Home page to donate to verified organizations.</p>
+      </div>
+
+      <div class="success-box" id="success-box">
+        <div class="success-icon">🌿</div>
+        <h3>Donation Recorded</h3>
+        <p id="success-msg">Thank you. Your contribution has been saved.</p>
+        <br>
+        <button class="btn btn-ghost btn-sm" onclick="resetForm()">Make Another Donation</button>
+        &nbsp;
+        <button class="btn btn-gold btn-sm" onclick="showPage('history')">View My History</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= HISTORY ======= -->
+<div class="page" id="page-history">
+  <div class="history-page">
+    <h2>My Donation History</h2>
+    <p class="sub">All donations submitted from this device are saved here.</p>
+
+    <div class="history-summary">
+      <div class="sum-card"><div class="sum-n" id="hist-total">$0</div><div class="sum-l">Total Donated</div></div>
+      <div class="sum-card"><div class="sum-n" id="hist-count">0</div><div class="sum-l">Donations Made</div></div>
+      <div class="sum-card"><div class="sum-n" id="hist-recent">—</div><div class="sum-l">Last Donation</div></div>
+    </div>
+
+    <div id="history-content"></div>
+  </div>
+</div>
+
+<!-- ======= ADMIN ======= -->
+<div class="page" id="page-admin">
+  <div class="admin-page">
+    <div id="admin-login-wrap">
+      <div class="admin-login">
+        <h3>Admin Access</h3>
+        <p>Enter the admin password to view the dashboard.</p>
+        <input type="password" id="admin-pw" placeholder="Password" onkeydown="if(event.key==='Enter')adminLogin()">
+        <button class="btn btn-gold" style="width:100%" onclick="adminLogin()">Login →</button>
+        <p class="login-hint">Demo password: <strong>admin123</strong></p>
+      </div>
+    </div>
+
+    <div id="admin-dashboard" style="display:none">
+      <h2>Admin Dashboard</h2>
+      <p class="sub">All donation records across all users.</p>
+
+      <div class="admin-kpis" id="admin-kpis"></div>
+
+      <div class="admin-bar">
+        <input type="text" id="admin-search" placeholder="Search by name, email, org..." oninput="renderAdminTable()">
+        <button class="btn btn-red btn-sm" onclick="clearAllData()">Clear All Data</button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr>
+            <th>#</th><th>Date</th><th>Name</th><th>Email</th>
+            <th>Amount</th><th>Organization</th><th>Type</th><th>Message</th><th>Action</th>
+          </tr></thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="chart-section" id="chart-section"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ STORAGE BACKEND ============
+const STORAGE_KEY = 'palestine-donations-v1';
+
+async function getAllDonations() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY, true); // shared storage
+    return result ? JSON.parse(result.value) : [];
+  } catch(e) {
+    return [];
+  }
+}
+
+async function saveDonations(donations) {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(donations), true);
+  } catch(e) {
+    console.error('Storage error', e);
+  }
+}
+
+async function addDonation(donation) {
+  const all = await getAllDonations();
+  all.unshift(donation);
+  await saveDonations(all);
+}
+
+async function deleteDonation(id) {
+  const all = await getAllDonations();
+  const filtered = all.filter(d => d.id !== id);
+  await saveDonations(filtered);
+}
+
+// ============ NAV ============
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button[id^=nav]').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if (name === 'history') renderHistory();
+  if (name === 'home') updateHomeStats();
+}
+
+// ============ DONATE FORM ============
+let currentAmount = 0;
+
+function selectAmount(val, btn) {
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const ci = document.getElementById('amount-input');
+  if (val === 'custom') {
+    ci.style.display = 'block';
+    ci.focus();
+    currentAmount = parseFloat(ci.value) || 0;
+  } else {
+    ci.style.display = 'none';
+    currentAmount = val;
+  }
+}
+
+function customAmount(val) {
+  currentAmount = parseFloat(val) || 0;
+}
+
+async function submitDonation() {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const org = document.getElementById('org-select').value;
+  const freq = document.getElementById('freq-select').value;
+  const msg = document.getElementById('message').value.trim();
+  const anon = document.getElementById('anon-check').checked;
+
+  if (!fname || !lname) { alert('Please enter your name.'); return; }
+  if (!email || !email.includes('@')) { alert('Please enter a valid email.'); return; }
+  if (!currentAmount || currentAmount < 1) { alert('Please select or enter a donation amount.'); return; }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Processing...';
+
+  const donation = {
+    id: 'don_' + Date.now(),
+    timestamp: new Date().toISOString(),
+    name: anon ? 'Anonymous' : `${fname} ${lname}`,
+    email: anon ? '—' : email,
+    amount: currentAmount,
+    org,
+    freq,
+    message: msg,
+    anonymous: anon
+  };
+
+  await addDonation(donation);
+
+  document.getElementById('donate-form-wrap').style.display = 'none';
+  const sbox = document.getElementById('success-box');
+  sbox.classList.add('show');
+  document.getElementById('success-msg').textContent =
+    `Thank you${anon ? '' : ', ' + fname}! Your $${currentAmount} donation to ${org} has been recorded.`;
+
+  btn.disabled = false;
+  btn.textContent = 'Complete Donation →';
+  updateHomeStats();
+}
+
+function resetForm() {
+  document.getElementById('donate-form-wrap').style.display = 'block';
+  document.getElementById('success-box').classList.remove('show');
+  document.getElementById('fname').value = '';
+  document.getElementById('lname').value = '';
+  document.getElementById('email').value = '';
+  document.getElementById('message').value = '';
+  document.getElementById('amount-input').value = '';
+  document.getElementById('amount-input').style.display = 'none';
+  document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+  currentAmount = 0;
+}
+
+// ============ HISTORY ============
+async function renderHistory() {
+  const all = await getAllDonations();
+  const total = all.reduce((s,d) => s+d.amount, 0);
+  document.getElementById('hist-total').textContent = '$' + total.toLocaleString();
+  document.getElementById('hist-count').textContent = all.length;
+  document.getElementById('hist-recent').textContent = all.length
+    ? new Date(all[0].timestamp).toLocaleDateString() : '—';
+
+  const wrap = document.getElementById('history-content');
+  if (!all.length) {
+    wrap.innerHTML = `<div class="empty-state">
+      <svg viewBox="0 0 24 24" stroke-width="1"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      <p>No donations yet. Make your first donation!</p>
+      <br><button class="btn btn-gold btn-sm" onclick="showPage('donate')">Donate Now</button>
+    </div>`;
+    return;
+  }
+
+  wrap.innerHTML = `<table class="history-table">
+    <thead><tr><th>Date</th><th>Amount</th><th>Organization</th><th>Type</th><th>Message</th></tr></thead>
+    <tbody>${all.map(d => `<tr>
+      <td>${new Date(d.timestamp).toLocaleDateString()}</td>
+      <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700">$${d.amount.toLocaleString()}</td>
+      <td>${d.org}</td>
+      <td><span class="badge ${d.freq==='Monthly'?'badge-gold':'badge-green'}">${d.freq}</span></td>
+      <td style="color:var(--muted);font-style:italic;font-size:.85rem">${d.message || '—'}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+// ============ ADMIN ============
+let adminLoggedIn = false;
+
+function adminLogin() {
+  const pw = document.getElementById('admin-pw').value;
+  if (pw === 'admin123') {
+    adminLoggedIn = true;
+    document.getElementById('admin-login-wrap').style.display = 'none';
+    document.getElementById('admin-dashboard').style.display = 'block';
+    renderAdminDashboard();
+  } else {
+    alert('Incorrect password. (Hint: admin123)');
+  }
+}
+
+async function renderAdminDashboard() {
+  const all = await getAllDonations();
+  const total = all.reduce((s,d)=>s+d.amount,0);
+  const monthly = all.filter(d=>d.freq==='Monthly').length;
+
+  document.getElementById('admin-kpis').innerHTML = `
+    <div class="kpi"><div class="kpi-n">$${total.toLocaleString()}</div><div class="kpi-l">Total Raised</div></div>
+    <div class="kpi"><div class="kpi-n">${all.length}</div><div class="kpi-l">Total Donations</div></div>
+    <div class="kpi"><div class="kpi-n">${monthly}</div><div class="kpi-l">Monthly Donors</div></div>
+    <div class="kpi"><div class="kpi-n">${all.length?'$'+(total/all.length).toFixed(0):0}</div><div class="kpi-l">Avg Donation</div></div>
+  `;
+
+  renderAdminTable();
+  renderCharts(all);
+}
+
+async function renderAdminTable() {
+  const all = await getAllDonations();
+  const q = document.getElementById('admin-search').value.toLowerCase();
+  const filtered = all.filter(d =>
+    d.name.toLowerCase().includes(q) ||
+    d.email.toLowerCase().includes(q) ||
+    d.org.toLowerCase().includes(q)
+  );
+
+  const tbody = document.getElementById('admin-tbody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:2rem;font-style:italic">No donations found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((d,i) => `<tr>
+    <td style="color:var(--muted)">${i+1}</td>
+    <td style="white-space:nowrap">${new Date(d.timestamp).toLocaleDateString()}</td>
+    <td>${d.name}</td>
+    <td style="color:var(--muted)">${d.email}</td>
+    <td style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700">$${d.amount.toLocaleString()}</td>
+    <td style="font-size:.82rem">${d.org}</td>
+    <td><span class="badge ${d.freq==='Monthly'?'badge-gold':'badge-green'}">${d.freq}</span></td>
+    <td style="color:var(--muted);font-style:italic;font-size:.82rem;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.message||'—'}</td>
+    <td><button class="del-btn" onclick="deleteDon('${d.id}')">Delete</button></td>
+  </tr>`).join('');
+}
+
+async function deleteDon(id) {
+  if (!confirm('Delete this donation record?')) return;
+  await deleteDonation(id);
+  renderAdminDashboard();
+}
+
+async function clearAllData() {
+  if (!confirm('Delete ALL donation records? This cannot be undone.')) return;
+  await saveDonations([]);
+  renderAdminDashboard();
+  updateHomeStats();
+}
+
+function renderCharts(all) {
+  // By org
+  const orgTotals = {};
+  all.forEach(d => { orgTotals[d.org] = (orgTotals[d.org]||0) + d.amount; });
+  const sortedOrgs = Object.entries(orgTotals).sort((a,b)=>b[1]-a[1]);
+  const maxOrg = sortedOrgs[0]?.[1] || 1;
+
+  // By amount range
+  const ranges = {'$1-50':0,'$51-100':0,'$101-250':0,'$251+':0};
+  all.forEach(d=>{
+    if(d.amount<=50) ranges['$1-50']++;
+    else if(d.amount<=100) ranges['$51-100']++;
+    else if(d.amount<=250) ranges['$101-250']++;
+    else ranges['$251+']++;
+  });
+  const maxRange = Math.max(...Object.values(ranges)) || 1;
+
+  document.getElementById('chart-section').innerHTML = `
+    <div class="chart-box">
+      <h4>Donations by Organization</h4>
+      <div class="bar-chart">${sortedOrgs.slice(0,6).map(([org,amt])=>`
+        <div class="bar-row">
+          <div class="bar-label" title="${org}">${org.split(' ').slice(-1)[0]}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(amt/maxOrg*100).toFixed(1)}%"></div></div>
+          <div class="bar-val">$${amt>=1000?(amt/1000).toFixed(1)+'k':amt}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="chart-box">
+      <h4>Donations by Amount Range</h4>
+      <div class="bar-chart">${Object.entries(ranges).map(([range,count])=>`
+        <div class="bar-row">
+          <div class="bar-label">${range}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(count/maxRange*100).toFixed(1)}%"></div></div>
+          <div class="bar-val">${count}</div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+
+  // Animate bars
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill').forEach(b=>{
+      const w = b.style.width;
+      b.style.width = '0%';
+      requestAnimationFrame(()=>{ b.style.width = w; });
+    });
+  }, 50);
+}
+
+// ============ HOME STATS ============
+async function updateHomeStats() {
+  const all = await getAllDonations();
+  const total = all.reduce((s,d)=>s+d.amount,0);
+  const el1 = document.getElementById('total-raised');
+  const el2 = document.getElementById('total-donors');
+  if (el1) el1.textContent = '$' + total.toLocaleString();
+  if (el2) el2.textContent = all.length;
+}
+
+// ============ SCROLL REVEAL ============
+const revealObs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{ if(e.isIntersecting){ setTimeout(()=>e.target.classList.add('vis'), i*60); revealObs.unobserve(e.target); } });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+// ============ INIT ============
+updateHomeStats();
+</script>
+</body>
+</html>
